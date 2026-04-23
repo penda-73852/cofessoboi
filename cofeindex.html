@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Кофе для прогулок · Кофейня в Пушкине</title>
+    <!-- Шрифты и иконки (такие же, как в прошлый раз) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== ТЁМНОЕ ДЕРЕВО + ЗОЛОТО ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #120e0a;
+            color: #efe6dc;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* шапка (как в прошлом проекте) */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(18, 14, 10, 0.96);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(227, 196, 146, 0.25);
+            padding: 14px 0;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            font-size: 2rem;
+            color: #e3c492;
+        }
+        .logo-text {
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+        .logo-text span {
+            font-size: 0.7rem;
+            display: block;
+            font-family: 'Inter', sans-serif;
+            color: #c9ae7a;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+        .nav-links a {
+            color: #efe6dc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #e3c492;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #e3c492;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #e3c492;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #e3c492;
+            color: #120e0a;
+        }
+        /* герой-блок */
+        .hero {
+            margin-top: 85px;
+            min-height: 90vh;
+            background: linear-gradient(107deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.5) 100%), url('https://placehold.co/1600x900/2c241f/e3c492?text=ВСТАВЬ+СВОЁ+ФОТО+ИНТЕРЬЕРА') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content {
+            max-width: 700px;
+            padding: 40px 20px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.6);
+        }
+        .price-badge {
+            font-size: 1.6rem;
+            background: rgba(227, 196, 146, 0.15);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 60px;
+            border: 1px solid #e3c492;
+            margin: 20px 0;
+        }
+        .btn-primary {
+            background: #e3c492;
+            color: #120e0a;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-primary:hover {
+            background: #d4b07a;
+            transform: scale(1.02);
+        }
+        /* секции */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(227, 196, 146, 0.1);
+        }
+        .section-title {
+            font-size: 2.4rem;
+            text-align: center;
+            margin-bottom: 56px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #e3c492;
+            margin: 16px auto 0;
+        }
+        /* преимущества (атмосфера кофейни) */
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .feature-card {
+            background: #1f1914;
+            padding: 32px 20px;
+            border-radius: 28px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid #2e261f;
+            transition: 0.2s;
+        }
+        .feature-card i {
+            font-size: 2.8rem;
+            color: #e3c492;
+            margin-bottom: 16px;
+        }
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+        /* меню (две колонки для кофе) */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .price-item {
+            background: #1f1914;
+            border-radius: 24px;
+            padding: 20px 24px;
+            border-left: 4px solid #e3c492;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .price-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .price-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #e3c492;
+        }
+        .price-desc {
+            width: 100%;
+            font-size: 0.8rem;
+            opacity: 0.75;
+            margin-top: 8px;
+        }
+        /* галерея-заглушка (фото потом добавишь) */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .gallery-placeholder {
+            background: #1f1914;
+            border-radius: 28px;
+            height: 240px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #c9ae7a;
+            border: 1px dashed #e3c492;
+            text-align: center;
+        }
+        .gallery-placeholder i {
+            font-size: 2.5rem;
+            color: #e3c492;
+        }
+        /* контакты и соцсети */
+        .contacts-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            justify-content: space-between;
+        }
+        .contact-details {
+            flex: 1;
+        }
+        .contact-details p {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+        }
+        .social-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 30px 0;
+        }
+        .social-btn {
+            background: #2a211b;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #efe6dc;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            border: 1px solid rgba(227, 196, 146, 0.3);
+        }
+        .social-btn:hover {
+            background: #e3c492;
+            color: #120e0a;
+            border-color: #e3c492;
+        }
+        .map-card {
+            flex: 1;
+            background: #1f1914;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+        footer {
+            background: #0c0907;
+            text-align: center;
+            padding: 32px;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 820px) {
+            .hero h1 { font-size: 2.4rem; }
+            .header-flex { flex-direction: column; }
+            .nav-links { gap: 16px; }
+            .section-title { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <i class="fas fa-mug-hot logo-icon"></i>
+            <div class="logo-text">
+                Кофе для прогулок<br><span>кофейня в Пушкине</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#menu">Меню</a>
+            <a href="#gallery">Фото</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+        <button class="btn-outline" onclick="window.location.href='tel:+79046419623'">📞 Позвонить</button>
+    </div>
+</header>
+
+<!-- ГЕРОЙ -->
+<section class="hero" id="hero">
+    <div class="container hero-content">
+        <h1>Ароматный кофе<br>для прогулок по Царскому Селу</h1>
+        <div class="price-badge">☕ от 70 ₽ · уютно, как дома</div>
+        <p style="font-size: 1.2rem; margin: 16px 0;">Кофе с собой или уютный зал. Широкий выбор сиропов, свежая выпечка, тёплая атмосфера.</p>
+        <button class="btn-primary" onclick="document.getElementById('contacts').scrollIntoView({behavior: 'smooth'});"><i class="fas fa-calendar-check"></i> Забронировать столик</button>
+    </div>
+</section>
+
+<!-- ОСОБЕННОСТИ / АТМОСФЕРА -->
+<section id="features">
+    <div class="container">
+        <h2 class="section-title">Почему к нам заходят?</h2>
+        <div class="features-grid">
+            <div class="feature-card"><i class="fas fa-heart"></i><h3>Очень уютно</h3><p>Мягкий свет, тихая музыка, приятный персонал</p></div>
+            <div class="feature-card"><i class="fas fa-tree"></i><h3>В центре Пушкина</h3><p>Идеально для перерыва во время прогулки</p></div>
+            <div class="feature-card"><i class="fas fa-mug-hot"></i><h3>Кофе с душой</h3><p>Бариста готовят с любовью, на стаканчиках пишут пожелания[reference:1]</p></div>
+            <div class="feature-card"><i class="fas fa-birthday-cake"></i><h3>Домашняя выпечка</h3><p>Пончики, булочки и другие вкусняшки[reference:2]</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- МЕНЮ (все позиции из файла) -->
+<section id="menu">
+    <div class="container">
+        <h2 class="section-title">Наше меню</h2>
+        <div class="price-grid">
+            <div class="price-item"><span class="price-name">Эспрессо</span><span class="price-value">120 ₽ / 150 ₽</span></div>
+            <div class="price-item"><span class="price-name">Американо</span><span class="price-value">130 ₽ / 150 ₽</span></div>
+            <div class="price-item"><span class="price-name">Капучино</span><span class="price-value">160 ₽ / 190 ₽</span></div>
+            <div class="price-item"><span class="price-name">Латте</span><span class="price-value">160 ₽ / 190 ₽</span></div>
+            <div class="price-item"><span class="price-name">Лунго</span><span class="price-value">120 ₽ / 140 ₽</span></div>
+            <div class="price-item"><span class="price-name">Флэт Уайт</span><span class="price-value">180 ₽ / 210 ₽</span></div>
+            <div class="price-item"><span class="price-name">Какао</span><span class="price-value">150 ₽ / 190 ₽</span></div>
+            <div class="price-item"><span class="price-name">Чай (с добавками)</span><span class="price-value">70 ₽ / 90 ₽</span><div class="price-desc">Чайник 200 ₽</div></div>
+            <div class="price-item"><span class="price-name">Кофе с альтернативным молоком</span><span class="price-value">200 ₽ / 240 ₽</span></div>
+            <div class="price-item"><span class="price-name">Цикорий</span><span class="price-value">170 ₽ / 200 ₽</span></div>
+            <div class="price-item"><span class="price-name">Матча</span><span class="price-value">190 ₽</span></div>
+            <div class="price-item"><span class="price-name">Мате</span><span class="price-value">190 ₽</span></div>
+        </div>
+        <div class="note-box">
+            <i class="fas fa-star"></i>
+            <p style="font-size: 1.1rem; margin-top: 12px;">Широкий выбор сиропов к любому напитку[reference:3] · Есть домашняя выпечка и десерты</p>
+            <p style="margin-top: 8px;">Для гостей: настольные игры, розетки, иногда — бесплатный зефирок к кофе[reference:4][reference:5]</p>
+        </div>
+    </div>
+</section>
+
+<!-- ГАЛЕРЕЯ (заглушки) -->
+<section id="gallery">
+    <div class="container">
+        <h2 class="section-title">Фотографии</h2>
+        <div class="gallery">
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i> Интерьер кофейни</div>
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i> Кофе и десерты</div>
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i> Уютный уголок</div>
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i> Витрина с выпечкой</div>
+        </div>
+        <p style="text-align: center; margin-top: 24px; opacity: 0.7;"><i class="fas fa-image"></i> Добавь свои фото — просто замени картинки в папке или укажи пути в коде</p>
+    </div>
+</section>
+
+<!-- КОНТАКТЫ И СОЦСЕТИ -->
+<section id="contacts">
+    <div class="container">
+        <h2 class="section-title">Контакты и как добраться</h2>
+        <div class="contacts-wrapper">
+            <div class="contact-details">
+                <p><i class="fas fa-map-marker-alt" style="color:#e3c492;"></i> <strong>Адрес:</strong> г. Пушкин, Средняя ул., 44/8</p>
+                <p><i class="fas fa-phone-alt"></i> <strong>Телефон:</strong> <a href="tel:+79046419623" style="color:#e3c492;">+7 (904) 641-96-23</a></p>
+                <p><i class="far fa-clock"></i> <strong>Часы работы:</strong><br>
+                Пн–Пт: 08:00 – 21:00<br>
+                Сб–Вс: 10:00 – 22:00 (сб) / 21:00 (вс)</p>
+                <p><i class="fas fa-wifi"></i> <strong>Wi-Fi</strong> · <i class="fas fa-plug"></i> Розетки · <i class="fas fa-credit-card"></i> Оплата картой</p>
+                <div class="social-buttons">
+                    <a href="https://wa.me/79046419623" target="_blank" class="social-btn"><i class="fab fa-whatsapp fa-lg"></i> WhatsApp</a>
+                    <a href="https://t.me/кофе_для_прогулок" target="_blank" class="social-btn"><i class="fab fa-telegram fa-lg"></i> Telegram</a>
+                    <a href="https://vk.com/bufet_coffee" target="_blank" class="social-btn"><i class="fab fa-vk fa-lg"></i> VK</a>
+                </div>
+                <button class="btn-primary" style="background:#1f1914; border:1px solid #e3c492; color:#e3c492;" onclick="window.location.href='tel:+79046419623'">📞 Позвонить сейчас</button>
+            </div>
+            <div class="map-card">
+                <i class="fas fa-map" style="font-size: 3rem; color:#e3c492;"></i>
+                <p style="margin: 16px 0;">г. Пушкин, Средняя ул., 44/8</p>
+                <a href="https://yandex.ru/maps/?text=Пушкин, Средняя улица, 44/8" target="_blank" class="social-btn" style="background:#2a211b;">Открыть Яндекс.Карты →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>«Кофе для прогулок» — ваш тёплый перерыв в центре Пушкина</p>
+    <p>Ежедневно с 8:00 до 21:00 / 22:00</p>
+    <p style="margin-top: 12px;">© 2026 · Бронирование по телефону или через соцсети</p>
+</footer>
+
+<script>
+    // ========== ЗДЕСЬ ТЫ ПОТОМ ЗАМЕНИШЬ ФОТОГРАФИИ ==========
+    // 1. Герой (огромное фото на весь экран) — измени background-image в теге .hero
+    // 2. Галерея (4 картинки) — вместо заглушек вставь свои изображения
+    // 3. Если хочешь логотип — замени иконку чашки в шапке на свой логотип.
+    console.log('Сайт готов. Фотки добавишь сам — они ждут в герое и галерее.');
+</script>
+</body>
+</html>
